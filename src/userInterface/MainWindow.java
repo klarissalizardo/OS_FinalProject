@@ -36,7 +36,7 @@ import javax.swing.SwingUtilities;
 
 public class MainWindow extends JFrame {
 
-    // ===== Screen names (used by CardLayout) =====
+    
     public static final String MENU = "MENU";
     public static final String ABOUT = "ABOUT";
     public static final String PRIORITY = "PRIORITY";
@@ -44,7 +44,7 @@ public class MainWindow extends JFrame {
     public static final String SCAN = "SCAN";
     public static final String CSCAN = "CSCAN";
 
-    // ===== EDIT THESE: group information =====
+    
     static final String GROUP_NUMBER = "10";
     static final String[] MEMBERS = {
         "Ma. Klarissa Mae D. Lizardo", "Rein Kimberly Tan", "Michael Tan"
@@ -60,7 +60,7 @@ public class MainWindow extends JFrame {
         + "and review the Gantt chart or head-movement path together with "
         + "the computed performance metrics.";
 
-    // ===== Base palette (same as before) =====
+   
     static final Color APP_BACKGROUND = new Color(241, 247, 237);
     static final Color SIDEBAR_BACKGROUND = new Color(232, 237, 223);
     static final Color PANEL_BACKGROUND = new Color(250, 250, 246);
@@ -73,10 +73,10 @@ public class MainWindow extends JFrame {
     static final Color BORDER = new Color(215, 219, 207);
     static final Color WHITE = new Color(255, 255, 252);
 
-    // ===== New deeper accents: CPU = lavender family, Disk = green family =====
-    static final Color FOREST = new Color(79, 94, 63);    // primary buttons, strong green text
-    static final Color PLUM = new Color(96, 80, 135);     // strong lavender text
-    static final Color MOSS = new Color(163, 181, 142);   // disk card accent stripe
+    
+    static final Color FOREST = new Color(79, 94, 63); 
+    static final Color PLUM = new Color(96, 80, 135);    
+    static final Color MOSS = new Color(163, 181, 142);   
 
     private static final String FONT_FAMILY = "Segoe UI";
     private static final Font TITLE_FONT = new Font(FONT_FAMILY, Font.BOLD, 30);
@@ -106,8 +106,7 @@ public class MainWindow extends JFrame {
         addScreen(MENU, buildMenuPage());
         addScreen(ABOUT, buildAboutPage());
 
-        // Placeholders for now. Later, replace each with the real screen, for example:
-        // addScreen(PRIORITY, new AppCpuScreenUI(this));
+        
         addScreen(PRIORITY, new AppCpuScreenUI(this, null, true, false));
         addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, null, false, true));    
         addScreen(SCAN, new AppDiskScreenUI(this, null));
@@ -120,7 +119,7 @@ public class MainWindow extends JFrame {
         showMenu();
     }
 
-    // ===== Navigation =====
+    
 
     public void addScreen(String name, JPanel screen) {
         JPanel old = screens.get(name);
@@ -149,7 +148,7 @@ public class MainWindow extends JFrame {
         showScreen(MENU);
     }
 
-    // ===== Sidebar =====
+    
 
     private JPanel buildSidebar() {
         JPanel sidebar = new JPanel();
@@ -164,7 +163,7 @@ public class MainWindow extends JFrame {
         brand.setBorder(BorderFactory.createEmptyBorder(20, 18, 14, 14));
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        // Dark green badge so the brand mark stands out
+       
         JLabel brandMark = new JLabel("OS", SwingConstants.CENTER);
         brandMark.setOpaque(true);
         brandMark.setBackground(FOREST);
@@ -268,7 +267,7 @@ public class MainWindow extends JFrame {
         sidebar.add(button);
     }
 
-    // ===== Workspace (page heading + screens) =====
+    
 
     private JPanel buildWorkspace() {
         JPanel workspace = new JPanel(new BorderLayout());
@@ -291,7 +290,7 @@ public class MainWindow extends JFrame {
         headingText.add(pageSubtitle);
         heading.add(headingText, BorderLayout.WEST);
 
-        // A small colored tag on the right shows which area you are in
+      
         pageTag = new Pill();
         JPanel tagWrap = new JPanel(new GridBagLayout());
         tagWrap.setOpaque(false);
@@ -315,7 +314,7 @@ public class MainWindow extends JFrame {
         return workspace;
     }
 
-    // ===== Main menu =====
+
 
     private JPanel buildMenuPage() {
         JPanel page = new JPanel(new BorderLayout(0, 12));
@@ -390,7 +389,7 @@ public class MainWindow extends JFrame {
                                        String description, String inputs,
                                        String symbol, String screenName,
                                        boolean cpu) {
-        // CPU cards use the lavender family, disk cards use the green family
+       
         Color accent = cpu ? LAVENDER : MOSS;
         Color badgeFill = cpu ? LILAC : MATCHA;
         Color badgeText = cpu ? PLUM : FOREST;
@@ -400,7 +399,7 @@ public class MainWindow extends JFrame {
         card.setAccent(accent);
         card.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 20));
 
-        // Top: badge + title + type
+       
         JPanel top = new JPanel(new BorderLayout(12, 0));
         top.setOpaque(false);
 
@@ -424,7 +423,7 @@ public class MainWindow extends JFrame {
 
         card.add(top, BorderLayout.NORTH);
 
-        // Middle: description and the inputs this algorithm needs
+      
         JPanel middle = new JPanel();
         middle.setOpaque(false);
         middle.setLayout(new BoxLayout(middle, BoxLayout.Y_AXIS));
@@ -439,7 +438,7 @@ public class MainWindow extends JFrame {
             13, Font.PLAIN, TEXT));
         card.add(middle, BorderLayout.CENTER);
 
-        // Bottom: open button
+       
         JButton open = createButton("Open algorithm", true);
         open.addActionListener(e -> showScreen(screenName));
 
@@ -448,9 +447,7 @@ public class MainWindow extends JFrame {
         action.add(open);
         card.add(action, BorderLayout.SOUTH);
 
-        // Hover effect on the card and everything inside it. Moving onto a child
-        // (label or button) must not switch it off, so on exit we check whether
-        // the mouse is still inside the card.
+        
         MouseAdapter hover = new MouseAdapter() {
             @Override
             public void mouseEntered(MouseEvent e) {
@@ -480,8 +477,7 @@ public class MainWindow extends JFrame {
         }
     }
 
-    // ===== About page =====
-
+   
     private JPanel buildAboutPage() {
         JPanel page = new JPanel(new BorderLayout(0, 12));
         page.setOpaque(false);
@@ -503,7 +499,7 @@ public class MainWindow extends JFrame {
             12, Font.BOLD, PLUM));
         details.add(Box.createVerticalStrut(8));
 
-        // Always shows one slot per assigned algorithm (4)
+       
         int slots = Math.max(MEMBERS.length, ASSIGNMENTS.length);
         JPanel memberGrid = new JPanel(new GridLayout(0, 2, 12, 10));
         memberGrid.setOpaque(false);
@@ -537,7 +533,7 @@ public class MainWindow extends JFrame {
         return page;
     }
 
-    // ===== Temporary algorithm screen =====
+   
 
     private JPanel makePlaceholder(String title, String category) {
         JPanel page = new JPanel(new BorderLayout(0, 12));
@@ -560,7 +556,7 @@ public class MainWindow extends JFrame {
         return page;
     }
 
-    // ===== Shared helpers =====
+    
 
     private JPanel createContentPanel() {
         RoundedCard panel = new RoundedCard();
@@ -569,7 +565,7 @@ public class MainWindow extends JFrame {
         return panel;
     }
 
-    // Primary = filled dark green with white text. Secondary = white with outline.
+   
     private JButton createButton(String text, boolean primary) {
         JButton button = new SoftButton(text, primary ? FOREST : WHITE,
             primary ? FOREST : BORDER);
@@ -666,9 +662,7 @@ public class MainWindow extends JFrame {
         return label;
     }
 
-    // ===== Custom components =====
-
-    /** Rounded surface with a soft shadow, an optional colored left stripe, and a hover outline. */
+    
     private static class RoundedCard extends JPanel {
         private boolean hovered;
         private Color accent;
@@ -702,15 +696,15 @@ public class MainWindow extends JFrame {
             int w = getWidth() - 5;
             int h = getHeight() - 5;
 
-            // soft shadow
+           
             g2.setColor(new Color(48, 54, 43, hovered ? 28 : 16));
             g2.fillRoundRect(2, 4, w, h, arc, arc);
 
-            // card body
+           
             g2.setColor(getBackground() == null ? PANEL_BACKGROUND : getBackground());
             g2.fillRoundRect(0, 0, w, h, arc, arc);
 
-            // colored stripe on the left edge, clipped to the rounded shape
+           
             if (accent != null) {
                 Shape oldClip = g2.getClip();
                 g2.setClip(new RoundRectangle2D.Float(0, 0, w, h, arc, arc));
@@ -719,7 +713,6 @@ public class MainWindow extends JFrame {
                 g2.setClip(oldClip);
             }
 
-            // outline (turns lavender on hover)
             g2.setColor(hovered ? LAVENDER : BORDER);
             g2.drawRoundRect(0, 0, w - 1, h - 1, arc, arc);
             g2.dispose();
@@ -727,7 +720,7 @@ public class MainWindow extends JFrame {
         }
     }
 
-    /** Rounded button. Primary buttons are filled dark green with white text. */
+   
     private static class SoftButton extends JButton {
         private final Color fill;
         private final Color outline;
@@ -758,7 +751,7 @@ public class MainWindow extends JFrame {
         }
     }
 
-    /** Small rounded tag shown at the right of the page title. */
+   
     private static class Pill extends JLabel {
         private Color fill = MATCHA;
 
