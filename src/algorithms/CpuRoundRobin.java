@@ -21,6 +21,35 @@ public class CpuRoundRobin implements CpuAlgorithm {
             remaining.put(p, p.burst);
         }
         
+        Queue<CpuProcess> ready = new ArrayDeque<>();
+        int next = 0;
+        int time = 0;
+
+        while (next < sorted.size() || !ready.isEmpty()) {
+
+            if (ready.isEmpty()) {
+                CpuProcess p = sorted.get(next++);
+                if (p.arrival > time) {
+                    result.addSegment("IDLE", time, p.arrival);
+                    time = p.arrival;
+                }
+                ready.add(p);
+            }
+
+            CpuProcess current = ready.poll();
+            int slice = Math.min(quantum, remaining.get(current));
+            result.addSegment(current.pid, time, time + slice);
+            time += slice;
+            remaining.put(current, remaining.get(current) - slice);
+
+            while (next < sorted.size() && sorted.get(next).arrival <= time) {
+                ready.add(sorted.get(next++));
+            }
+            if (remaining.get(current) > 0) {
+                ready.add(current);
+            }
+        }
+        result.calculate();
         return result;
     }
 }
