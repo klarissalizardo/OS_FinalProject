@@ -109,10 +109,10 @@ public class MainWindow extends JFrame {
         addScreen(ABOUT, buildAboutPage());
 
         
-       addScreen(PRIORITY, new AppCpuScreenUI(this, new CpuNonPriority(), true, false));
-        addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, null, false, true));    
+        addScreen(PRIORITY, new AppCpuScreenUI(this, new CpuNonPriority(), true, false));
+        addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, new CpuRoundRobin(), false, true));    
         addScreen(SCAN, new AppDiskScreenUI(this, null));
-        addScreen(CSCAN, new AppDiskScreenUI(this, null));
+        addScreen(CSCAN, new AppDiskScreenUI(this, new DiskCScan()));
 
         setLayout(new BorderLayout());
         add(buildSidebar(), BorderLayout.WEST);
