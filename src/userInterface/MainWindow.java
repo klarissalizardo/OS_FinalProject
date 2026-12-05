@@ -34,6 +34,8 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
 import algorithms.CpuNonPriority;
+import algorithms.CpuRoundRobin;
+import algorithms.DIskScan;
 
 
 public class MainWindow extends JFrame {
@@ -49,7 +51,7 @@ public class MainWindow extends JFrame {
     
     static final String GROUP_NUMBER = "10";
     static final String[] MEMBERS = {
-        "Ma. Klarissa Mae D. Lizardo", "Rein Kimberly Tan", "Michael Tan"
+        "Ma. Klarissa Mae D. Lizardo", "Rein Kimberly Tan", "Ma. Klarissa Mae D. Lizardo", "Rein Kimberly Tan"
     };
     static final String[] ASSIGNMENTS = {
         "Priority (Non-Preemptive)", "Round Robin", "SCAN", "C-SCAN"
@@ -63,25 +65,35 @@ public class MainWindow extends JFrame {
         + "the computed performance metrics.";
 
    
-    static final Color APP_BACKGROUND = new Color(241, 247, 237);
-    static final Color SIDEBAR_BACKGROUND = new Color(232, 237, 223);
-    static final Color PANEL_BACKGROUND = new Color(250, 250, 246);
-    static final Color MATCHA = new Color(200, 213, 185);
-    static final Color SAGE = new Color(133, 139, 112);
-    static final Color LILAC = new Color(220, 213, 235);
-    static final Color LAVENDER = new Color(185, 169, 209);
-    static final Color TEXT = new Color(56, 57, 67);
-    static final Color MUTED_TEXT = new Color(100, 103, 100);
-    static final Color BORDER = new Color(215, 219, 207);
-    static final Color WHITE = new Color(255, 255, 252);
+   
+    // Minimal pastel palette: neutral surfaces with thistle used as the main accent.
+    static final Color THISTLE = new Color(205, 180, 219);       // #CDB4DB
+    static final Color PASTEL_PETAL = new Color(255, 200, 221); // #FFC8DD (rare highlight)
+    static final Color BABY_PINK = new Color(255, 175, 204);    // #FFAFCC (tiny accent only)
 
-    
-    static final Color FOREST = new Color(79, 94, 63); 
-    static final Color PLUM = new Color(96, 80, 135);    
-    static final Color MOSS = new Color(163, 181, 142);   
+    // Neutral surfaces keep the interface calm and reduce visual clutter.
+    static final Color APP_BACKGROUND = new Color(250, 247, 250);
+    static final Color SIDEBAR_BACKGROUND = new Color(205, 180, 219);
+    static final Color PANEL_BACKGROUND = new Color(255, 255, 255);
+    static final Color TEXT = new Color(62, 55, 68);
+    static final Color MUTED_TEXT = new Color(112, 101, 116);
+    static final Color BORDER = new Color(231, 224, 234);
+    static final Color WHITE = new Color(255, 255, 255);
+    static final Color PLUM = new Color(91, 70, 101);
+    static final Color PALE_ACCENT = new Color(242, 235, 246);
+    static final Color ICY_BLUE = new Color(189, 224, 254); // #BDE0FE
+
+    // Compatibility names retained for the existing MainWindow components.
+    // All former blue/green roles now use neutrals or the same restrained accent.
+    static final Color MATCHA = PALE_ACCENT;
+    static final Color SAGE = PALE_ACCENT;
+    static final Color LILAC = PALE_ACCENT;
+    static final Color LAVENDER = THISTLE;
+    static final Color FOREST = PLUM;
+    static final Color MOSS = PALE_ACCENT;
 
     private static final String FONT_FAMILY = "Segoe UI";
-    private static final Font TITLE_FONT = new Font(FONT_FAMILY, Font.BOLD, 30);
+    private static final Font TITLE_FONT = new Font(FONT_FAMILY, Font.BOLD, 28);
 
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel screenContainer = new JPanel(cardLayout);
@@ -110,8 +122,8 @@ public class MainWindow extends JFrame {
 
         
        addScreen(PRIORITY, new AppCpuScreenUI(this, new CpuNonPriority(), true, false));
-        addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, null, false, true));    
-        addScreen(SCAN, new AppDiskScreenUI(this, null));
+        addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, new CpuRoundRobin(), false, true));    
+        addScreen(SCAN, new AppDiskScreenUI(this, new DIskScan()));
         addScreen(CSCAN, new AppDiskScreenUI(this, null));
 
         setLayout(new BorderLayout());
@@ -155,29 +167,29 @@ public class MainWindow extends JFrame {
     private JPanel buildSidebar() {
         JPanel sidebar = new JPanel();
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-        sidebar.setBackground(SIDEBAR_BACKGROUND);
-        sidebar.setPreferredSize(new Dimension(224, 0));
+        sidebar.setBackground(SIDEBAR_BACKGROUND); // Thistle pastel sidebar
+        sidebar.setPreferredSize(new Dimension(204, 0));
         sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, BORDER));
 
         JPanel brand = new JPanel();
         brand.setOpaque(false);
         brand.setLayout(new BoxLayout(brand, BoxLayout.Y_AXIS));
-        brand.setBorder(BorderFactory.createEmptyBorder(20, 18, 14, 14));
+        brand.setBorder(BorderFactory.createEmptyBorder(22, 18, 18, 14));
         brand.setAlignmentX(Component.LEFT_ALIGNMENT);
 
        
         JLabel brandMark = new JLabel("OS", SwingConstants.CENTER);
         brandMark.setOpaque(true);
-        brandMark.setBackground(FOREST);
-        brandMark.setForeground(Color.WHITE);
+        brandMark.setBackground(THISTLE);
+        brandMark.setForeground(TEXT);
         brandMark.setFont(new Font(FONT_FAMILY, Font.BOLD, 16));
         brandMark.setPreferredSize(new Dimension(44, 38));
         brandMark.setMinimumSize(new Dimension(44, 38));
         brandMark.setMaximumSize(new Dimension(44, 38));
         brandMark.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel appName = makeLabel("SCHEDULING", 18, Font.BOLD, TEXT);
-        JLabel appSub = makeLabel("SIMULATOR", 12, Font.PLAIN, MUTED_TEXT);
+        JLabel appName = makeLabel("SCHEDULING", 17, Font.BOLD, TEXT);
+        JLabel appSub = makeLabel("SIMULATOR", 11, Font.PLAIN, PLUM);
 
         brand.add(brandMark);
         brand.add(Box.createVerticalStrut(10));
@@ -203,20 +215,20 @@ public class MainWindow extends JFrame {
         JPanel bottom = new JPanel();
         bottom.setOpaque(false);
         bottom.setLayout(new BoxLayout(bottom, BoxLayout.Y_AXIS));
-        bottom.setBorder(BorderFactory.createEmptyBorder(12, 18, 16, 14));
+        bottom.setBorder(BorderFactory.createEmptyBorder(12, 18, 20, 14));
         bottom.setAlignmentX(Component.LEFT_ALIGNMENT);
-        bottom.add(makeLabel("ICS26012", 13, Font.BOLD, FOREST));
+        bottom.add(makeLabel("ICS26012", 13, Font.BOLD, PLUM));
         bottom.add(Box.createVerticalStrut(2));
         bottom.add(makeLabel("Operating Systems  |  Group " + GROUP_NUMBER,
-            12, Font.PLAIN, MUTED_TEXT));
+            11, Font.PLAIN, new Color(91, 70, 101)));
         sidebar.add(bottom);
 
         return sidebar;
     }
 
     private JLabel sidebarCaption(String text) {
-        JLabel label = makeLabel(text, 11, Font.BOLD, SAGE);
-        label.setBorder(BorderFactory.createEmptyBorder(8, 18, 5, 10));
+        JLabel label = makeLabel(text, 10, Font.BOLD, PLUM);
+        label.setBorder(BorderFactory.createEmptyBorder(12, 18, 6, 10));
         label.setAlignmentX(Component.LEFT_ALIGNMENT);
         return label;
     }
@@ -230,12 +242,12 @@ public class MainWindow extends JFrame {
         button.setBorderPainted(false);
         button.setContentAreaFilled(false);
         button.setOpaque(true);
-        button.setBackground(SIDEBAR_BACKGROUND);
+        button.setBackground(ICY_BLUE);
         button.setForeground(TEXT);
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        button.setPreferredSize(new Dimension(210, 40));
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 42));
+        button.setPreferredSize(new Dimension(194, 42));
         button.setMargin(new Insets(0, 0, 0, 0));
         button.setBorder(BorderFactory.createEmptyBorder(0, 17, 0, 12));
 
@@ -254,7 +266,7 @@ public class MainWindow extends JFrame {
             @Override
             public void mouseEntered(MouseEvent e) {
                 if (!target.equals(currentScreen)) {
-                    button.setBackground(new Color(224, 230, 215));
+                    button.setBackground(PALE_ACCENT);
                 }
             }
 
@@ -277,7 +289,7 @@ public class MainWindow extends JFrame {
 
         JPanel heading = new JPanel(new BorderLayout());
         heading.setOpaque(false);
-        heading.setBorder(BorderFactory.createEmptyBorder(16, 26, 12, 26));
+        heading.setBorder(BorderFactory.createEmptyBorder(20, 30, 16, 30));
 
         JPanel headingText = new JPanel();
         headingText.setOpaque(false);
@@ -310,7 +322,7 @@ public class MainWindow extends JFrame {
 
         workspace.add(headingWrap, BorderLayout.NORTH);
 
-        screenContainer.setBorder(BorderFactory.createEmptyBorder(16, 26, 20, 26));
+        screenContainer.setBorder(BorderFactory.createEmptyBorder(18, 30, 26, 30));
         workspace.add(screenContainer, BorderLayout.CENTER);
 
         return workspace;
@@ -319,7 +331,7 @@ public class MainWindow extends JFrame {
 
 
     private JPanel buildMenuPage() {
-        JPanel page = new JPanel(new BorderLayout(0, 12));
+        JPanel page = new JPanel(new BorderLayout(0, 14));
         page.setOpaque(false);
 
         JPanel intro = new JPanel();
@@ -334,7 +346,7 @@ public class MainWindow extends JFrame {
 
         page.add(intro, BorderLayout.NORTH);
 
-        JPanel sections = new JPanel(new GridLayout(2, 1, 0, 12));
+        JPanel sections = new JPanel(new GridLayout(2, 1, 0, 18));
         sections.setOpaque(false);
 
         sections.add(buildAlgorithmSection("CPU SCHEDULING", PLUM,
@@ -372,13 +384,13 @@ public class MainWindow extends JFrame {
 
     private JPanel buildAlgorithmSection(String heading, Color headingColor,
                                          JPanel first, JPanel second) {
-        JPanel section = new JPanel(new BorderLayout(0, 6));
+        JPanel section = new JPanel(new BorderLayout(0, 8));
         section.setOpaque(false);
 
         JLabel label = makeLabel(heading, 13, Font.BOLD, headingColor);
         section.add(label, BorderLayout.NORTH);
 
-        JPanel cards = new JPanel(new GridLayout(1, 2, 14, 0));
+        JPanel cards = new JPanel(new GridLayout(1, 2, 16, 0));
         cards.setOpaque(false);
         cards.add(first);
         cards.add(second);
@@ -392,14 +404,14 @@ public class MainWindow extends JFrame {
                                        String symbol, String screenName,
                                        boolean cpu) {
        
-        Color accent = cpu ? LAVENDER : MOSS;
-        Color badgeFill = cpu ? LILAC : MATCHA;
-        Color badgeText = cpu ? PLUM : FOREST;
+        Color accent = THISTLE;
+        Color badgeFill = PALE_ACCENT;
+        Color badgeText = PLUM;
 
         final RoundedCard card = new RoundedCard(new BorderLayout(0, 10));
         card.setBackground(PANEL_BACKGROUND);
         card.setAccent(accent);
-        card.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 20));
+        card.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 18));
 
        
         JPanel top = new JPanel(new BorderLayout(12, 0));
@@ -410,16 +422,16 @@ public class MainWindow extends JFrame {
         icon.setBackground(badgeFill);
         icon.setForeground(badgeText);
         icon.setFont(new Font(FONT_FAMILY, Font.BOLD, 22));
-        icon.setPreferredSize(new Dimension(52, 52));
+        icon.setPreferredSize(new Dimension(46, 46));
         top.add(icon, BorderLayout.WEST);
 
         JPanel titleArea = new JPanel();
         titleArea.setOpaque(false);
         titleArea.setLayout(new BoxLayout(titleArea, BoxLayout.Y_AXIS));
         titleArea.add(Box.createVerticalGlue());
-        titleArea.add(makeLabel(title, 20, Font.BOLD, TEXT));
+        titleArea.add(makeLabel(title, 18, Font.BOLD, TEXT));
         titleArea.add(Box.createVerticalStrut(2));
-        titleArea.add(makeLabel(type, 12, Font.BOLD, badgeText));
+        titleArea.add(makeLabel(type, 10, Font.BOLD, badgeText));
         titleArea.add(Box.createVerticalGlue());
         top.add(titleArea, BorderLayout.CENTER);
 
@@ -431,13 +443,13 @@ public class MainWindow extends JFrame {
         middle.setLayout(new BoxLayout(middle, BoxLayout.Y_AXIS));
         middle.add(makeLabel(
             "<html><body style='width: 330px'>" + description + "</body></html>",
-            14, Font.PLAIN, MUTED_TEXT));
-        middle.add(Box.createVerticalStrut(10));
-        middle.add(makeLabel("INPUTS", 11, Font.BOLD, badgeText));
+            13, Font.PLAIN, MUTED_TEXT));
+        middle.add(Box.createVerticalStrut(8));
+        middle.add(makeLabel("REQUIRED INPUTS", 10, Font.BOLD, badgeText));
         middle.add(Box.createVerticalStrut(2));
         middle.add(makeLabel(
             "<html><body style='width: 330px'>" + inputs + "</body></html>",
-            13, Font.PLAIN, TEXT));
+            12, Font.PLAIN, TEXT));
         card.add(middle, BorderLayout.CENTER);
 
        
@@ -486,7 +498,7 @@ public class MainWindow extends JFrame {
 
         JPanel details = createContentPanel();
         details.setLayout(new BoxLayout(details, BoxLayout.Y_AXIS));
-        details.setBorder(BorderFactory.createEmptyBorder(20, 26, 22, 26));
+        details.setBorder(BorderFactory.createEmptyBorder(24, 28, 26, 28));
 
         details.add(makeLabel("CPU and Disk Scheduling Simulator",
             24, Font.BOLD, TEXT));
@@ -514,7 +526,7 @@ public class MainWindow extends JFrame {
 
             JPanel member = new JPanel();
             member.setLayout(new BoxLayout(member, BoxLayout.Y_AXIS));
-            member.setBackground(APP_BACKGROUND);
+            member.setBackground(new Color(250, 247, 250));
             member.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER),
                 BorderFactory.createEmptyBorder(10, 14, 10, 14)));
@@ -569,10 +581,10 @@ public class MainWindow extends JFrame {
 
    
     private JButton createButton(String text, boolean primary) {
-        JButton button = new SoftButton(text, primary ? FOREST : WHITE,
-            primary ? FOREST : BORDER);
+        JButton button = new SoftButton(text, primary ? THISTLE : WHITE,
+            primary ? THISTLE : BORDER);
         button.setFont(new Font(FONT_FAMILY, Font.BOLD, 13));
-        button.setForeground(primary ? Color.WHITE : TEXT);
+        button.setForeground(primary ? PLUM : TEXT);
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createEmptyBorder(10, 22, 10, 22));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -585,7 +597,7 @@ public class MainWindow extends JFrame {
         for (Map.Entry<String, JButton> entry : navigationButtons.entrySet()) {
             boolean selected = entry.getKey().equals(activeScreen);
             JButton button = entry.getValue();
-            button.setBackground(selected ? LILAC : SIDEBAR_BACKGROUND);
+            button.setBackground(selected ? PALE_ACCENT : SIDEBAR_BACKGROUND);
             button.setBorder(BorderFactory.createEmptyBorder(
                 0, selected ? 14 : 17, 0, 12));
             button.repaint();
@@ -594,7 +606,7 @@ public class MainWindow extends JFrame {
             if (label != null) {
                 label.setFont(new Font(FONT_FAMILY,
                     selected ? Font.BOLD : Font.PLAIN, 13));
-                label.setForeground(selected ? PLUM : TEXT);
+                label.setForeground(TEXT);
             }
         }
     }
@@ -699,7 +711,7 @@ public class MainWindow extends JFrame {
             int h = getHeight() - 5;
 
            
-            g2.setColor(new Color(48, 54, 43, hovered ? 28 : 16));
+            g2.setColor(new Color(91, 70, 101, hovered ? 24 : 12));
             g2.fillRoundRect(2, 4, w, h, arc, arc);
 
            
@@ -715,7 +727,7 @@ public class MainWindow extends JFrame {
                 g2.setClip(oldClip);
             }
 
-            g2.setColor(hovered ? LAVENDER : BORDER);
+            g2.setColor(hovered ? PLUM : BORDER);
             g2.drawRoundRect(0, 0, w - 1, h - 1, arc, arc);
             g2.dispose();
             super.paintComponent(g);
