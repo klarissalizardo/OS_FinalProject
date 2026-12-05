@@ -1,6 +1,7 @@
-// Owner: Rein Kimberly Tan
+//Owner: Rein Kimberly F. Tan
 
 package algorithms;
+
 import java.util.*;
 import shared.*;
 

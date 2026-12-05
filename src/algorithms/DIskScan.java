@@ -10,8 +10,6 @@ import shared.DiskAlgorithm;
 import shared.DiskSimResult;
 import shared.HeadDirection;
 
-// SCAN disk scheduling (the elevator algorithm).
-// The head moves one way to the END of the disk, then turns around.
 public class DIskScan implements DiskAlgorithm {
 
     @Override
@@ -45,7 +43,6 @@ public class DIskScan implements DiskAlgorithm {
 
         if (direction == HeadDirection.RIGHT) {
 
-            // Requests at or above the head are met on the way right
             for (int r : sorted) {
                 if (r >= head) {
                     upperPart.add(r);
@@ -59,12 +56,12 @@ public class DIskScan implements DiskAlgorithm {
                 current = r;
             }
 
-            // Go to the right end of the disk (skip if already there)
+        
             if (current != last) {
                 result.moveTo(last);
             }
 
-            // Turn around and serve the rest from largest to smallest
+
             Collections.sort(lowerPart, Collections.reverseOrder());
 
             for (int r : lowerPart) {
@@ -73,7 +70,7 @@ public class DIskScan implements DiskAlgorithm {
 
         } else {
 
-            // Requests at or below the head are met on the way left
+           
             for (int r : sorted) {
                 if (r <= head) {
                     lowerPart.add(r);
@@ -89,12 +86,11 @@ public class DIskScan implements DiskAlgorithm {
                 current = r;
             }
 
-            // Go to the left end of the disk (skip if already there)
+           
             if (current != 0) {
                 result.moveTo(0);
             }
 
-            // Turn around and serve the rest from smallest to largest
             for (int r : upperPart) {
                 result.serve(r);
             }
