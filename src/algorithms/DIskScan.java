@@ -34,6 +34,7 @@ public class DIskScan implements DiskAlgorithm {
 
         List<Integer> sorted = new ArrayList<Integer>(requests);
         Collections.sort(sorted);
+        
         List<Integer> lowerPart = new ArrayList<Integer>();
         List<Integer> upperPart = new ArrayList<Integer>();
 

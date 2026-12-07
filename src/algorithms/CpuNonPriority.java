@@ -14,6 +14,7 @@ public class CpuNonPriority implements CpuAlgorithm {
 
     @Override
     public CpuSimResult run(List<CpuProcess> processes, int quantum) {
+        
         CpuSimResult result = new CpuSimResult();
         result.processes = processes;
 

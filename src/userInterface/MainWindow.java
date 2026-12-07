@@ -67,12 +67,12 @@ public class MainWindow extends JFrame {
 
    
    
-    // Minimal pastel palette: neutral surfaces with thistle used as the main accent.
-    static final Color THISTLE = new Color(205, 180, 219);       // #CDB4DB
-    static final Color PASTEL_PETAL = new Color(255, 200, 221); // #FFC8DD (rare highlight)
-    static final Color BABY_PINK = new Color(255, 175, 204);    // #FFAFCC (tiny accent only)
+    
+    static final Color THISTLE = new Color(205, 180, 219);       
+    static final Color PASTEL_PETAL = new Color(255, 200, 221); 
+    static final Color BABY_PINK = new Color(255, 175, 204);    
 
-    // Neutral surfaces keep the interface calm and reduce visual clutter.
+    
     static final Color APP_BACKGROUND = new Color(250, 247, 250);
     static final Color SIDEBAR_BACKGROUND = new Color(205, 180, 219);
     static final Color PANEL_BACKGROUND = new Color(255, 255, 255);
@@ -84,8 +84,7 @@ public class MainWindow extends JFrame {
     static final Color PALE_ACCENT = new Color(242, 235, 246);
     static final Color ICY_BLUE = new Color(189, 224, 254); // #BDE0FE
 
-    // Compatibility names retained for the existing MainWindow components.
-    // All former blue/green roles now use neutrals or the same restrained accent.
+    
     static final Color MATCHA = PALE_ACCENT;
     static final Color SAGE = PALE_ACCENT;
     static final Color LILAC = PALE_ACCENT;
@@ -124,7 +123,7 @@ public class MainWindow extends JFrame {
         
         addScreen(PRIORITY, new AppCpuScreenUI(this, new CpuNonPriority(), true, false));
         addScreen(ROUND_ROBIN, new AppCpuScreenUI(this, new CpuRoundRobin(), false, true));    
-        addScreen(SCAN, new AppDiskScreenUI(this, null));
+        addScreen(SCAN, new AppDiskScreenUI(this, new DIskScan()));
         addScreen(CSCAN, new AppDiskScreenUI(this, new DiskCScan()));
 
         setLayout(new BorderLayout());

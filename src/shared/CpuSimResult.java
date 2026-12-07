@@ -40,6 +40,7 @@ public class CpuSimResult {
 
     
     public void calculate() {
+        
         double sumTurnaround = 0;
         double sumWaiting = 0;
         double sumResponse = 0;

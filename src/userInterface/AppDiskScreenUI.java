@@ -388,7 +388,7 @@ public class AppDiskScreenUI extends JPanel {
             BorderFactory.createLineBorder(MainWindow.BORDER), "Head path"));
 
         stepModel = new DefaultTableModel(
-            new String[] {"Step", "From", "To", "Movement", "Note"}, 0) {
+            new String[] {"Step", "Current Head", "Next Request", "Movement", "Note"}, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
