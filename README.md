@@ -70,4 +70,4 @@ OS_FinalProject.jar – Executable application file.
 
 Repository
 
-GitHub Repository: 
+GitHub Repository: https://github.com/klarissalizardo/OS_FinalProject
